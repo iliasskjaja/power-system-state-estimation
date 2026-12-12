@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimation d'état - IEEE 14 bus</title>
+<meta name="description" content="Estimateur d'état WLS (moindres carrés pondérés) sur le réseau IEEE 14 bus : mesures SCADA bruitées, détection d'observabilité, comparaison avec le load flow de référence.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">IK</span>
+    <div>
+      <h1>Estimation d'état &mdash; réseau IEEE 14 bus</h1>
+      <p>Moindres carrés pondérés (WLS) &middot; Gauss-Newton &middot; 27 états &middot; mesures synthétiques</p>
+    </div>
+  </div>
+  <div class="source">Données réseau : MATPOWER <code>case14</code></div>
+</header>
+
+<main>
+  <section class="panel diagram">
+    <h2>Réseau et télémesures</h2>
+    <svg id="network" viewBox="0 0 640 540" role="img" aria-label="Schéma unifilaire du réseau IEEE 14 bus avec les points de mesure"></svg>
+    <div class="legend">
+      <span><i class="lg lg-v"></i>tension</span>
+      <span><i class="lg lg-inj"></i>injection P/Q</span>
+      <span><i class="lg lg-flow"></i>flux de branche</span>
+      <span><i class="lg lg-tap"></i>transformateur</span>
+    </div>
+  </section>
+
+  <section class="panel controls">
+    <h2>Scénario</h2>
+    <div class="field">
+      <label for="set">Jeu de mesures</label>
+      <select id="set">
+        <option value="standard">SCADA complet &mdash; 53 canaux</option>
+        <option value="partial">Télémesures perdues zone 10-14 &mdash; 33 canaux</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="noise">Bruit de mesure <output id="noiseOut">100 %</output></label>
+      <input id="noise" type="range" min="0" max="400" step="25" value="100">
+      <p class="hint">100 % = sigma nominal (0,4 % en tension, 1 MW / 1 MVar).</p>
+    </div>
+    <div class="field">
+      <label for="seed">Graine aléatoire</label>
+      <input id="seed" type="number" value="20261212" step="1">
+    </div>
+    <button id="run" class="primary">Estimer l'état</button>
+    <p class="hint">Le calcul (mesures bruitées + WLS + test d'observabilité) tourne entièrement dans le navigateur.</p>
+  </section>
+
+  <section class="panel result" id="resultPanel">
+    <div id="status" class="status"></div>
+    <div class="metrics" id="metrics"></div>
+    <div class="charts">
+      <figure>
+        <figcaption>Tension : référence contre estimé</figcaption>
+        <svg id="chartV" viewBox="0 0 520 180"></svg>
+      </figure>
+      <figure>
+        <figcaption>Angle : référence contre estimé</figcaption>
+        <svg id="chartA" viewBox="0 0 520 180"></svg>
+      </figure>
+    </div>
+    <details>
+      <summary>Convergence et résidus</summary>
+      <svg id="chartJ" viewBox="0 0 520 150"></svg>
+      <p class="hint" id="convNote"></p>
+    </details>
+  </section>
+
+  <section class="panel table" id="tablePanel">
+    <h2>Résultats par bus</h2>
+    <div class="scroll">
+      <table id="busTable">
+        <thead>
+          <tr><th>Bus</th><th>V réf [pu]</th><th>V estimé [pu]</th><th>&Delta;V [m pu]</th><th>&theta; réf [&deg;]</th><th>&theta; estimé [&deg;]</th><th>&Delta;&theta; [&deg;]</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Point de fonctionnement de référence : load flow Newton-Raphson sur <code>case14</code> (100 MVA, 14 bus, 20 branches, 5 transformateurs).
+     Les mesures sont <strong>synthétiques</strong> : valeurs exactes tirées de ce load flow, puis bruit gaussien de graine fixe.
+     Code source : <a href="https://github.com/iliasskjaja/power-system-state-estimation">github.com/iliasskjaja/power-system-state-estimation</a></p>
+</footer>
+
+<script src="se-data.js"></script>
+<script src="se-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

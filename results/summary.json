@@ -1,0 +1,230 @@
+{
+  "reference": {
+    "source": "MATPOWER case14 (IEEE 14 bus), 100 MVA base",
+    "converged": true,
+    "iterations": 5,
+    "max_mismatch_pu": 1.5938639297274904e-14,
+    "active_losses_mw": 13.393272357898786,
+    "vm_pu": [
+      1.06,
+      1.045,
+      1.01,
+      1.017671,
+      1.019514,
+      1.07,
+      1.06152,
+      1.09,
+      1.055932,
+      1.050985,
+      1.056907,
+      1.055189,
+      1.050382,
+      1.03553
+    ],
+    "va_deg": [
+      0.0,
+      -4.9826,
+      -12.7251,
+      -10.3129,
+      -8.7739,
+      -14.2209,
+      -13.3596,
+      -13.3596,
+      -14.9385,
+      -15.0973,
+      -14.7906,
+      -15.0756,
+      -15.1563,
+      -16.0336
+    ],
+    "max_dv_vs_published_pu": 0.0013291463082349964,
+    "max_dtheta_vs_published_deg": 0.017098907668403385
+  },
+  "observability": {
+    "standard": {
+      "measurements": 53,
+      "by_kind": {
+        "V": 9,
+        "P": 10,
+        "Q": 10,
+        "Pf": 12,
+        "Qf": 12,
+        "Pt": 0,
+        "Qt": 0
+      },
+      "states": 27,
+      "rank": 27,
+      "redundancy": 26,
+      "observable": true,
+      "unobservable_buses": [],
+      "gain_condition_number": 49.4
+    },
+    "partial": {
+      "measurements": 33,
+      "by_kind": {
+        "V": 7,
+        "P": 5,
+        "Q": 5,
+        "Pf": 8,
+        "Qf": 8,
+        "Pt": 0,
+        "Qt": 0
+      },
+      "states": 27,
+      "rank": 17,
+      "redundancy": 6,
+      "observable": false,
+      "unobservable_buses": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "gain_condition_number": 46.2
+    }
+  },
+  "unobservable_behaviour": {
+    "raised": true,
+    "type": "NotObservableError",
+    "message": "measurement set is not observable: rank(Jacobian) = 17 < 27 states with 33 measurements; unobservable buses: 10, 11, 12, 13, 14",
+    "rank": 17,
+    "unobservable_buses": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "noise_free": {
+    "iterations": 5,
+    "converged": true,
+    "objective": 6.32753804265473e-25,
+    "max_abs_residual_pu": 3.552713678800501e-15,
+    "max_dv_pu": 4.440892098500626e-16,
+    "max_dtheta_deg": 9.54166404439055e-15,
+    "rms_dv_pu": 2.6539406435475e-16,
+    "rms_dtheta_deg": 4.4576420917096004e-15,
+    "mean_dv_pu": 1.9032394707859825e-16,
+    "mean_dtheta_deg": 3.634919635958305e-15
+  },
+  "nominal_noise": {
+    "seed": 20261212,
+    "measurements": 53,
+    "iterations": 5,
+    "converged": true,
+    "objective": 16.436,
+    "degrees_of_freedom": 26,
+    "max_normalized_residual": 1.54,
+    "max_dv_pu": 0.004025,
+    "max_dtheta_deg": 0.275795,
+    "rms_dv_pu": 0.001883,
+    "rms_dtheta_deg": 0.134441,
+    "mean_dv_pu": 0.001499,
+    "mean_dtheta_deg": 0.10496,
+    "vm_pu": [
+      1.059401,
+      1.04477,
+      1.010038,
+      1.01819,
+      1.020016,
+      1.072453,
+      1.06338,
+      1.089811,
+      1.057685,
+      1.05284,
+      1.059217,
+      1.059214,
+      1.053096,
+      1.037471
+    ],
+    "va_deg": [
+      0.0,
+      -4.9628,
+      -12.7076,
+      -10.2634,
+      -8.6954,
+      -14.0504,
+      -13.2916,
+      -13.3789,
+      -14.8499,
+      -14.9994,
+      -14.6036,
+      -14.9114,
+      -14.9235,
+      -15.7578
+    ]
+  },
+  "monte_carlo": {
+    "seed0": 20261212,
+    "runs_per_level": 50,
+    "levels": [
+      {
+        "noise_scale": 0.0,
+        "runs": 50,
+        "max_dv_pu": 4.440892098500626e-16,
+        "mean_max_dv_pu": 4.440892098500626e-16,
+        "rms_dv_pu": 4.440892098500626e-16,
+        "max_dtheta_deg": 9.54166404439055e-15,
+        "rms_dtheta_deg": 9.54166404439055e-15,
+        "mean_objective": 6.327538042654731e-25
+      },
+      {
+        "noise_scale": 0.25,
+        "runs": 50,
+        "max_dv_pu": 0.0013962570469303603,
+        "mean_max_dv_pu": 0.0008446098260987256,
+        "rms_dv_pu": 0.0008831451126254863,
+        "max_dtheta_deg": 0.1534775860754602,
+        "rms_dtheta_deg": 0.07534955052160726,
+        "mean_objective": 1.7355175614505265
+      },
+      {
+        "noise_scale": 0.5,
+        "runs": 50,
+        "max_dv_pu": 0.002792071352150982,
+        "mean_max_dv_pu": 0.0016891634771413243,
+        "rms_dv_pu": 0.0017662174010673378,
+        "max_dtheta_deg": 0.30695502531866387,
+        "rms_dtheta_deg": 0.150731409000671,
+        "mean_objective": 6.941976669640535
+      },
+      {
+        "noise_scale": 1.0,
+        "runs": 50,
+        "max_dv_pu": 0.005582353574961285,
+        "mean_max_dv_pu": 0.0033781051582609713,
+        "rms_dv_pu": 0.003532150404286452,
+        "max_dtheta_deg": 0.6139077444818462,
+        "rms_dtheta_deg": 0.3015933017330752,
+        "mean_objective": 27.767156896936214
+      },
+      {
+        "noise_scale": 2.0,
+        "runs": 50,
+        "max_dv_pu": 0.011157404111047153,
+        "mean_max_dv_pu": 0.0067553465730012755,
+        "rms_dv_pu": 0.007063218900784488,
+        "max_dtheta_deg": 1.2277922549320968,
+        "rms_dtheta_deg": 0.6037186204359045,
+        "mean_objective": 111.06261029375104
+      },
+      {
+        "noise_scale": 4.0,
+        "runs": 50,
+        "max_dv_pu": 0.02228440438417878,
+        "mean_max_dv_pu": 0.013507429172822527,
+        "rms_dv_pu": 0.014122563976882828,
+        "max_dtheta_deg": 2.4553753892431014,
+        "rms_dtheta_deg": 1.2096470875436935,
+        "mean_objective": 444.2019882278905
+      }
+    ]
+  },
+  "pandapower_check": {
+    "max_dv_pu": 4.440892098500626e-16,
+    "max_dtheta_deg": 8.881784197001252e-15,
+    "active_losses_mw": 13.393272357898647
+  }
+}
