@@ -149,6 +149,7 @@
         `<div class="metric"><b>${o.unobservableBuses.length}</b><span>bus non observables</span></div>` +
         `<div class="metric"><b>&mdash;</b><span>erreur</span></div>`;
       ["chartV", "chartA", "chartJ"].forEach((id) => { document.getElementById(id).innerHTML = ""; });
+      document.querySelector(".charts").style.display = "none";
       document.getElementById("convNote").textContent = "";
       for (const b of buses) {
         const tr = document.createElement("tr");
@@ -168,6 +169,7 @@
       maxDth = Math.max(maxDth, Math.abs(estVaDeg[i] - refVaDeg[i]));
     }
     const o = res.observability;
+    document.querySelector(".charts").style.display = "";
     status.className = "status ok";
     status.textContent = `Observable : rang(Jacobien) = ${o.rank}/${o.states}, ` +
       `${meas.length} mesures pour ${o.states} états (redondance ${meas.length - o.states}). ` +
